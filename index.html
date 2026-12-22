@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ngominhkhuan</title>
-<meta name="description" content="TÔY là Ngô Minh Quân hay còn gọi cái tên thân thương là khuân, là một chàng thanh niên ngây ngô đến từ Khánh Hoà.">
+<title>Quân | Mình đang học tập và viết code</title>
+<meta name="description" content="TÔY là Ngô Minh Quân hay còn gọi cái tên là khuân, là một chàng thanh niên ngây ngô đến từ Khánh Hoà.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F5F5F7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0A0A0A" media="(prefers-color-scheme: dark)">
@@ -53,6 +53,47 @@
   a { color: inherit; text-decoration: none; }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
 
+  /* Tab chuyển trang */
+  .tabs {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    display: flex;
+    gap: 28px;
+    padding-top: 20px;
+  }
+  .tabs a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color var(--time) var(--ease);
+  }
+  .tabs a::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 6px;
+    height: 1.5px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--time) var(--ease);
+  }
+  .tabs a[aria-current="page"] { color: var(--accent); }
+  .tabs a[aria-current="page"]::after { transform: none; }
+  @media (hover: hover) {
+    .tabs a:hover { color: var(--ink); }
+    .tabs a:hover::after { transform: none; }
+    .tabs a[aria-current="page"]:hover { color: var(--accent); }
+  }
+
   /* Phần mở đầu */
   .hero {
     position: relative;
@@ -67,6 +108,17 @@
     transform: translate3d(0, calc(var(--p, 0) * 24px), 0);
     opacity: calc(1 - var(--p, 0) * 0.6);
   }
+  .avatar {
+    display: block;
+    width: 88px;
+    height: 88px;
+    margin-bottom: 32px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--line);
+    object-fit: cover;
+  }
+  .avatar[hidden] { display: none; }
   h1 {
     font-size: clamp(2.75rem, 9vw, 5.25rem);
     font-weight: 600;
@@ -275,9 +327,15 @@
 </head>
 <body>
 
+<nav class="tabs wrap reveal" aria-label="Chuyển trang">
+  <a href="index.html" aria-current="page">Trang chủ</a>
+  <a href="gallery.html">My Gallery</a>
+</nav>
+
 <main>
   <header class="hero wrap">
-    <h1 class="reveal">Mình là học&nbsp;sinh và đang&nbsp;tập viết code</h1>
+    <img class="avatar reveal" src="./avatar.jpg" width="88" height="88" alt="Ảnh chân dung Ngô Minh Quân" decoding="async" onerror="this.hidden=true">
+    <h1 class="reveal">Mình đang học&nbsp;tập và viết&nbsp;code</h1>
     <p class="lead reveal">TÔY là Ngô Minh Quân hay còn gọi cái tên là khuân, là một chàng thanh niên ngây ngô đến từ Khánh&nbsp;Hoà.</p>
     <div class="scroll-hint reveal">
       <a href="#dam-me">Cuộn xuống</a>
@@ -287,12 +345,12 @@
   <div class="wrap">
     <section class="entry" id="dam-me">
       <h2 class="reveal"><span>01</span> Về đam mê</h2>
-      <p class="reveal">Tôy có đam mê về các đồ điện tử và bắt đầu niềm đam mê skibidi dop dop  ấy từ năm lớp 4 trên một chiếc laptop cũ mà mình luôn chăm chút. Với nó thì mình từng nghịch ngu cài hẳn virus vào máy, có lần còn tháo tung hết ra để nghiên cứu rồi lắp lại bấm mãi không lên, sợ té đái bim bim bam bam ambatukam nhưng hoá ra là quên chưa cắm dây nút nguồn. Với chiếc laptop cùng tôi trải biết bao nhiêu sóng gió đầy gian nan thì cuối cùng em ấy đã yên nghỉ (01/12/2026)</p>
+      <p class="reveal">Tôy có đam mê về các đồ điện tử và bắt đầu niềm đam mê skibidi dop dop  ấy từ năm lớp 4 trên một chiếc laptop cũ mà mình luôn chăm chút. Với nó thì mình từng nghịch ngu cài hẳn virus vào máy, có lần còn tháo tung hết ra để nghiên cứu rồi lắp lại bấm mãi không lên, sợ té đái bim bim bam bam ambatukam nhưng hoá ra là quên chưa cắm dây nút nguồn. Với chiếc laptop cùng tôi trải biết bao nhiêu sóng gió đầy gian nan thì cuối cùng em ấy đã yên nghĩ (01/12/2026)</p>
     </section>
 
     <section class="entry">
       <h2 class="reveal"><span>02</span> Fun fact</h2>
-      <p class="reveal">Tôy bắt đầu mày mò nhạc điện tử từ năm lớp 8, trên một chiếc laptop Dell tan nát và phần mềm FL Studio (CRACK&nbsp;:]&nbsp;) .Nhờ chiếc laptop ấy mà tôi phát hiện được tài năng ẩn của mình. </p>
+      <p class="reveal">Tôy bắt đầu mày mò nhạc điện tử từ năm lớp 8, trên một chiếc laptop Dell tan nát và phần mềm FL Studio (CRACK&nbsp;:]&nbsp;) .Ngoài ra thì giọng của tôy thì nó cũng tàm tạm mà nhờ ngân được note nên mới có khả năng làm PROD được</p>
     </section>
 
     <section class="entry">
@@ -319,7 +377,13 @@
       </a>
     </li>
     <li class="reveal">
-      <a class="mail" href="mailto:ngoquan11355@gmail.com">
+      <a href="./gallery.html">
+        <span class="name">My Gallery</span>
+        <span class="handle">Coming soon</span>
+      </a>
+    </li>
+    <li class="reveal">
+      <a class="mail"href="mailto:ngoquan11355@gmail.com">
         <span class="name">Email</span>
         <span class="handle">ngoquan11355@gmail.com</span>
       </a>
@@ -370,6 +434,7 @@
   var ticking = false;
   function drift() {
     ticking = false;
+    if (!hero) return;
     var p = Math.min(Math.max(window.scrollY / hero.offsetHeight, 0), 1);
     hero.style.setProperty('--p', p.toFixed(3));
   }
